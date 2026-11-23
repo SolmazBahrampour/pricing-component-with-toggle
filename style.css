@@ -9,12 +9,26 @@
   --clr-Linear-gradient: hsl(237, 73%, 79%);
   --clr-Linear-gradient-2: hsl(238, 63%, 64%);
 
+  --clr-background: hsl(240, 78%, 98%);
+  --clr-card: white;
+  --clr-text: hsl(233, 13%, 49%);
+  --clr-price: hsl(232, 13%, 33%);
+  --clr-border: rgb(202, 196, 196);
+
   --ff-main : "Montserrat";
   --fw-700 : 700;
 
   --fs-price: 3.4rem; 
   --fs-price-toggle: 1.8rem; 
   --fs-body: 0.938rem;
+}
+
+body.dark-theme {
+  --clr-background: hsl(232, 13%, 15%);
+  --clr-card: hsl(232, 13%, 22%);
+  --clr-text: hsl(234, 14%, 85%);
+  --clr-price: white;
+  --clr-border: hsl(232, 13%, 38%);
 }
 
 /*reset*/
@@ -36,12 +50,21 @@ ul, li {
   list-style: none;
 }
 
+
+body {
+  transition: background-color .3s, color .3s;
+}
+
+.card {
+  transition: background-color .3s, color .3s;
+}
+
 body {
   font-family: var(--ff-main);
   font-weight: var(--fw-700);
   font-size: var(--fs-body);
-  background-color: var(--clr-Blue-50);
-  color: var(--clr-Gray-650);
+  background-color: var(--clr-background);
+  color: var(--clr-text);
 }
 
 body::before , 
@@ -128,7 +151,7 @@ body::after {
 .card {
   display: inline-block;
   text-align: center;
-  background-color: white;
+  background-color:var(--clr-card);
   padding: 2rem ;
 }
 
@@ -140,7 +163,7 @@ body::after {
 .card-price-y {
   display: block;
   font-size: var(--fs-price);
-  color: var(--clr-Gray-700);
+  color: 	var(--clr-price);
   padding: 1.3rem 0;
 }
 
@@ -216,6 +239,15 @@ body::after {
   color: white;
   background: transparent;
   border: 1px solid white;
+}
+
+.theme-toggle {
+  padding: .7rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--clr-Gray-700);
+  color: white;
+  cursor: pointer;
 }
 
 
